@@ -84,25 +84,40 @@ module flatLabel(pSet) {
     }
 }
 
-//Engrave label into top shell
-module engraveLabel(pSet) {
+//Engraving depth of the label
+labDepth      = 0.4; //Plain engraving
+labInlayDepth = 0.2; //Engraving filled by a label inlay (one layer)
+
+function labelDepth(pSet) = pSet[idxOutO] == 0 ? labDepth : labInlayDepth;
+
+//Label text extruded from the engraving floor up by h
+module labelSolid(pSet, h) {
     //Short cuts and normalization
     labT   = normalizeTextToArray(pSet[idxLabT]);       //Label text array
     labS   = normalizeSizeToArray(pSet[idxLabS], labT); //Label size array
-    baseZ  = getBaseZ(pSet) - 0.4;                      //Apply offset for engraving
-    
+    baseZ  = getBaseZ(pSet) - labelDepth(pSet);         //Engraving floor
+
     numLines = len(labT);
     totalHeight = getLineOffset(labS, numLines-1);
-    
+
+    rotate([0,0,pSet[idxIdimX]<pSet[idxIdimY] ? 270 : 0])
+    for(i = [0:numLines-1]) {
+        offset = totalHeight/2 - getLineOffset(labS, i);
+        translate([0, offset, baseZ])
+            linear_extrude(h)
+            text(text=labT[i], size=labS[i], halign="center", valign="center");
+    }
+}
+
+//Engrave label into top shell
+module engraveLabel(pSet) {
     difference() {
         children();
-        
-        rotate([0,0,pSet[idxIdimX]<pSet[idxIdimY] ? 270 : 0])
-        for(i = [0:numLines-1]) {
-            offset = totalHeight/2 - getLineOffset(labS, i);
-            translate([0, offset, baseZ]) 
-                linear_extrude(0.8) 
-                text(text=labT[i], size=labS[i], halign="center", valign="center");
-        }
+        labelSolid(pSet, 2*labelDepth(pSet));
     }
+}
+
+//Label inlay that fills the engraving flush with the top shell, for multi-material prints
+module labelInlay(pSet) {
+    labelSolid(pSet, labelDepth(pSet));
 }

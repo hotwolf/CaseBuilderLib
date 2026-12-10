@@ -66,6 +66,7 @@ defGhX    =  [0];     //Grip hole positions
 defGhW    =   15;     //Grip hole width
 defLabT   =   "";     //Label text
 defLabS   =    8;     //Label font size
+defOutO   =    0;     //Output option (0: case, 1: case for inlay, 2: inlay text)
 
 //Parameter set
 //=============
@@ -93,6 +94,7 @@ idxGhX    =   20;     //Grip hole positions
 idxGhW    =   21;     //Grip hole width
 idxLabT   =   22;     //Label text
 idxLabS   =   23;     //Label size
+idxOutO   =   24;     //Output option
 
 function pSet(stage  = defStage,   //Design stage
               openA  = defOpenA,   //Opening angle
@@ -117,7 +119,8 @@ function pSet(stage  = defStage,   //Design stage
               ghX    = defGhX,     //Grip hole positions
               ghW    = defGhW,     //Grip hole width
               labT   = defLabT,    //Label text
-              labS   = defLabS) =  //Label size
+              labS   = defLabS,    //Label size
+              outO   = defOutO) =  //Output option
              [stage,               //Design stage
               openA,               //Opening angle
               uvisB,               //Show upper part
@@ -141,7 +144,8 @@ function pSet(stage  = defStage,   //Design stage
               ghX,                 //Grip hole positions
               ghW,                 //Grip hole width
               labT,                //Label text
-              labS];               //Label size
+              labS,                //Label size
+              outO];               //Output option
                         
  //Common variables             
 inf = 1000;                        //Huge number
