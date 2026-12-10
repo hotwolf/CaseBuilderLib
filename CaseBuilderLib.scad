@@ -63,7 +63,8 @@ module CaseBuilder(pSet) {
     ghW    = pSet[idxGhW];    //Grip hole width
     labT   = pSet[idxLabT];   //Label text
     labS   = pSet[idxLabS];   //Label size
- 
+    outO   = pSet[idxOutO];   //Output option
+
     //Model stage
     //===========
     if ((stage==1)&&($preview)) {
@@ -202,7 +203,12 @@ module CaseBuilder(pSet) {
    
     //Generate stage
     //==============
-    if ((stage==3)||(!$preview)) {
+    //Label inlay only, in the same place as the engraving in the upper part
+    if (((stage==3)||(!$preview))&&(outO==2)) {
+        upperPos(pSet) color(labC) labelInlay(pSet);
+    }
+
+    if (((stage==3)||(!$preview))&&(outO!=2)) {
 
        //Lower part
         lowerPos(pSet) {
